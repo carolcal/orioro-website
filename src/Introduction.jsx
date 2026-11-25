@@ -1,7 +1,8 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
 import logoOriOroDots from './assets/orioro_logo_dots.svg'
-import logoOriOroName from './assets/orioro_logo_name.svg'
+import logoOri from './assets/logo_ori.svg'
+import logoOro from './assets/logo_oro.svg'
 import { INTRO_FADE_IN, INTRO_NAME_FADE_IN, INTRO_TEXT_FADE_IN } from './scroll'
 
 function Introduction() {
@@ -29,26 +30,9 @@ function Introduction() {
         className="pointer-events-none fixed inset-0 z-[70] flex flex-col items-center bg-white px-6 pt-6 text-center"
         style={{ y }}
       >
-        {/* Both images share the same grid cell, so they are superimposed; the
-            name (later in the markup) sits on top of the dots.
-            The name is centered on screen; the wrapper takes the name's size, and the
-            dots are absolutely positioned inside it. The gap between "ori" and "oro"
-            is centered at x≈222 of 508 in the name SVG (43.76%), so the dots' center
-            goes at left: 43.76% of the name's width. Works at any name size. */}
-        <div className="relative">
-          <motion.img
-            src={logoOriOroName}
-            alt="OriOro"
-            className="h-18"
-            style={{ opacity: nameOpacity }}
-          />
-          <motion.img
-            src={logoOriOroDots}
-            alt=""
-            className="absolute top-1/2 left-[43.76%] h-12 -translate-x-1/2 -translate-y-1/2"
-            style={{ opacity: dotsOpacity }}
-          />
-        </div>
+        {/* Empty space with the logo row's height: the logo itself lives in its
+            own layer below (so the dots can stay put), this keeps the text in place. */}
+        <div className="h-[1em] text-[min(72px,10vw)]" />
 
         {/* flex-1 fills all the space below the logo; justify-center centers the text in it */}
         <motion.div
@@ -65,6 +49,45 @@ function Introduction() {
           </p>
         </motion.div>
       </motion.div>
+
+      {/* Logo layer, separate from the white layer above and on top of everything
+          (z-[75], above NegativeVideo too). Same padding as the white layer, so the
+          logo sits in exactly the same spot.
+          "ori" and "oro" slide up with the Introduction (same y), but the DOTS have
+          no y: they stay fixed in the same place on screen during NegativeVideo. */}
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-[75] flex flex-col items-center px-6 pt-6">
+        {/* Three columns: [ ori | dots | oro ].
+            The two side columns are equal (1fr each), so the dots always sit
+            exactly at the center of the screen, whatever the widths of the words.
+            "ori" hugs the dots from the left (justify-self-end), "oro" from the
+            right (justify-self-start).
+            Same scale everywhere: ALL sizes are in "em" of one font size,
+            text-[min(72px,10vw)] (72px on big screens, 10% of the screen width on
+            phones). So the whole logo shrinks as one piece and ori/oro always keep
+            the same height. max-w-none stops the browser from squeezing one word
+            more than the other when space is tight.
+            Proportions (from the desktop design): words 72px, dots 32px, gap 32px. */}
+        <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-[0.444em] text-[min(72px,10vw)]">
+          <motion.img
+            src={logoOri}
+            alt="Ori"
+            className="h-[1em] max-w-none justify-self-end"
+            style={{ opacity: nameOpacity, y }}
+          />
+          <motion.img
+            src={logoOriOroDots}
+            alt=""
+            className="h-[0.5em] max-w-none"
+            style={{ opacity: dotsOpacity }}
+          />
+          <motion.img
+            src={logoOro}
+            alt="Oro"
+            className="h-[1em] max-w-none justify-self-start"
+            style={{ opacity: nameOpacity, y }}
+          />
+        </div>
+      </div>
 
       {/* Scroll room for the intro sequence (its last screen is the slide-up) */}
       <section ref={sectionRef} className="h-[200vh]" />

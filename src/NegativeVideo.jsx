@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 
+
 // YouTube video ID: the part after "v=" in youtube.com/watch?v=XXXXXXXXXXX
 // (or after "/embed/"). Only the ID itself, without "?si=..." (that's a share-tracking tag).
 const VIDEO_ID = "e2bbb-6Clhs";
@@ -55,6 +56,15 @@ function NegativeVideo() {
   // Only the video fades out, revealing the fundo_xiado_escuro background behind it.
   const VIDEO_FADE_OUT = [0.796, 0.859];
   const videoOpacity = useTransform(scrollYProgress, VIDEO_FADE_OUT, [1, 0]);
+  // News image: scrolls up over the video, from the moment the video is fully on
+  // screen (end of the Introduction reveal) until right before the video fades out.
+  // The image starts just below the screen (0%) and ends with its bottom edge at
+  // the bottom of the screen (-100% of its own height): you reach its end exactly
+  // at VIDEO_FADE_OUT[0]. Then it fades out together with the video.
+  const NEWS_SCROLL = [0, VIDEO_FADE_OUT[0]];
+  const newsY = useTransform(scrollYProgress, NEWS_SCROLL, ['0%', '-102%']);
+  // News image at 80% opacity, fading to 0 together with the video.
+  const newsOpacity = useTransform(scrollYProgress, VIDEO_FADE_OUT, [0.8, 0]);
   // Last text: appears only after the video is gone, over the background,
   // and stays visible until the section scrolls away.
   const text5Opacity = useTransform(scrollYProgress, [0.883, 0.921], [0, 1]);
@@ -65,7 +75,10 @@ function NegativeVideo() {
     // z-[60]: below the Introduction (z-70), so it really is underneath.
     // h-[1500vh]: 15 screens of scroll room: 1 for the reveal + 2 of video alone + the five texts
     // + the video fade out; the video stays pinned (sticky) during it.
-    <section ref={sectionRef} className="relative z-[60] -mt-[100vh] h-[1500vh]">
+    <section
+      ref={sectionRef}
+      className="relative z-[60] -mt-[100vh] h-[1500vh]"
+    >
       {/* Sticky screen: stays stuck to the viewport while the section scrolls by.
           Background: fundo_xiado_escuro (in public/, so the path starts with "/"),
           filling the screen (bg-cover) and centered. It shows while the video loads
@@ -84,98 +97,113 @@ function NegativeVideo() {
           className="pointer-events-none absolute top-1/2 left-1/2 h-[max(100vh,56.25vw)] w-[max(100vw,177.78vh)] -translate-x-1/2 -translate-y-1/2 border-0"
         />
 
-        {/* Text over the video, centered on screen */}
+        {/* News image (public/noticias_negativo.png), 90% of the screen width, centered.
+            top-full: starts right below the screen; newsY moves it up as you scroll.
+            Sits above the video and below the texts (texts come later in the markup). */}
+        <motion.img
+          src="/noticias_negativo.png"
+          alt="Notícias"
+          className="pointer-events-none absolute top-full left-[5%] w-[90%] max-w-none"
+          style={{ y: newsY, opacity: newsOpacity }}
+        />
+
+        {/* Text over the video, centered on screen.
+            py-[calc(min(72px,10vw)+3.5rem)]: keeps the texts out of the logo area.
+            The dots sit at the top: 24px padding + the logo row (min(72px,10vw)
+            tall, see Introduction). This reserves that height + ~2rem of breathing
+            room at the top (and the same at the bottom, so the text stays centered).
+            Big words: text-[min(11vw,12vh)] — 11% of the screen width, but never
+            more than 12% of the screen height, so tall stacks fit short screens. */}
         <motion.div
-          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white lg:mx-auto lg:max-w-6xl"
+          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 py-[calc(min(72px,10vw)+3.5rem)] text-center text-white lg:mx-auto lg:max-w-6xl"
           style={{ opacity: textOpacity }}
         >
-          <h5 className="text-3xl font-light md:text-5xl mb-5">
-            a nossa sociedade está cada vez mais refém de políticas tecnológicas
-            que intensificam
+          <h5 className="text-3xl font-light md:text-4xl mb-5">
+            a nossa sociedade está cada vez
+            <br />
+            mais refém de políticas
+            <br />
+            tecnológicas que intensificam
           </h5>
           <h1 className="whitespace-nowrap">
-            <span className="text-3xl font-light md:text-5xl mb-5">o </span>
-            <span className="mt-6 font-display text-[11vw] leading-none uppercase mt-10 mb-8">
+            <span className="text-3xl font-light md:text-4xl">o </span>
+            <span className="mt-6 font-display text-[min(11vw,14vh)] leading-none uppercase">
               INDIVIDUALISMO
             </span>
           </h1>
-          <h1 className="whitespace-nowrap">
-            <span className="text-3xl font-light md:text-5xl mb-5">e a </span>
-            <span className="mt-6 font-display text-[11vw] leading-none uppercase mt-10 mb-8">
+          <h1 className="whitespace-nowrap mt-8">
+            <span className="text-3xl font-light md:text-4xl mb-5">e a </span>
+            <span className="mt-6 font-display text-[min(11vw,14vh)] leading-none uppercase">
               CONCENTRAÇÃO
             </span>
           </h1>
-          <h1 className="mt-6 font-display text-[11vw] leading-none uppercase mt-10 mb-8 whitespace-nowrap">
+          <h1 className="mt-6 font-display text-[min(11vw,14vh)] leading-none uppercase whitespace-nowrap">
             DE PODER,
           </h1>
         </motion.div>
 
         <motion.div
-          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white lg:mx-auto lg:max-w-6xl"
+          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 py-[calc(min(72px,10vw)+3.5rem)] text-center text-white lg:mx-auto lg:max-w-6xl"
           style={{ opacity: text2Opacity }}
         >
-          <h5 className="text-3xl font-light md:text-5xl mb-5">que</h5>
-          <h1 className="mt-6 font-display text-[11vw] leading-none uppercase mt-10 mb-8 whitespace-nowrap">
+          <h5 className="text-3xl font-light md:text-4xl">que</h5>
+          <h1 className="mt-6 font-display text-[min(11vw,14vh)] leading-none uppercase mt-10 mb-8 whitespace-nowrap">
             CANCELAM
           </h1>
-          <h5 className="text-3xl font-light md:text-5xl mb-5">
+          <h5 className="text-3xl font-light md:text-4xl mb-5">
             a nossa perspectiva de futuro
           </h5>
         </motion.div>
 
         <motion.div
-          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white lg:mx-auto lg:max-w-6xl"
+          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 py-[calc(min(72px,10vw)+3.5rem)] text-center text-white lg:mx-auto lg:max-w-6xl"
           style={{ opacity: text3Opacity }}
         >
-          <h5 className="text-3xl font-light md:text-5xl mb-5">
+          <h5 className="text-3xl font-light md:text-4xl">
             reproduzem lógicas
           </h5>
-          <h1 className="mt-6 font-display text-[11vw] leading-none uppercase mt-10 mb-8 whitespace-nowrap">
+          <h1 className="mt-6 font-display text-[min(11vw,14vh)] leading-none uppercase mt-8 whitespace-nowrap">
             COLONIAIS,
           </h1>
-          <h1 className="whitespace-nowrap">
-            <span className="mt-6 font-display text-[11vw] leading-none uppercase mt-10 mb-8">
+          <h1 className="whitespace-nowrap mt-8">
+            <span className="mt-6 font-display text-[min(11vw,14vh)] leading-none uppercase">
               RACISTAS
             </span>
-            <span className="text-3xl font-light md:text-5xl mb-5"> e </span>
+            <span className="text-3xl font-light md:text-4xl"> e </span>
           </h1>
-          <h1 className="mt-6 font-display text-[11vw] leading-none uppercase mt-10 mb-8 whitespace-nowrap">
+          <h1 className="mt-6 font-display text-[min(11vw,14vh)] leading-none uppercase mt-10 whitespace-nowrap">
             EXCLUDENTES
           </h1>
         </motion.div>
 
         <motion.div
-          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white lg:mx-auto lg:max-w-6xl"
+          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 py-[calc(min(72px,10vw)+3.5rem)] text-center text-white lg:mx-auto lg:max-w-6xl"
           style={{ opacity: text4Opacity }}
         >
-          <h5 className="text-3xl font-light md:text-5xl mb-5">
-            e aprofunda os
-          </h5>
-          <h1 className="whitespace-nowrap">
-            <span className="mt-6 font-display text-[11vw] leading-none uppercase mt-10 mb-8">
+          <h5 className="text-3xl font-light md:text-4xl">e aprofunda os</h5>
+          <h1 className="whitespace-nowrap mt-8">
+            <span className="mt-6 font-display text-[min(11vw,14vh)] leading-none uppercase">
               PROBLEMAS
             </span>
-            <span className="text-3xl font-light md:text-5xl mb-5"> e </span>
+            <span className="text-3xl font-light md:text-4xl"> e </span>
           </h1>
-          <h1 className="mt-6 font-display text-[11vw] leading-none uppercase mt-10 mb-8 whitespace-nowrap">
+          <h1 className="mt-6 font-display text-[min(11vw,14vh)] leading-none uppercase mt-10 whitespace-nowrap">
             DESIGUALDADES
           </h1>
-          <h5 className="text-3xl font-light md:text-5xl mb-5">
+          <h5 className="text-3xl font-light md:text-4xl mt-5">
             dos nossos tempos.
           </h5>
         </motion.div>
 
         <motion.div
-          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white lg:mx-auto lg:max-w-6xl"
+          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 py-[calc(min(72px,10vw)+3.5rem)] text-center text-white lg:mx-auto lg:max-w-6xl"
           style={{ opacity: text5Opacity }}
         >
-          <h5 className="text-3xl font-light md:text-5xl mb-5">
-            afinal, qual o
-          </h5>
-          <h1 className="whitespace-nowrap mt-6 font-display text-[11vw] leading-none uppercase mt-10 mb-8">
+          <h5 className="text-3xl font-light md:text-4xl">afinal, qual o</h5>
+          <h1 className="whitespace-nowrap mt-6 font-display text-[min(11vw,14vh)] leading-none uppercase mt-8 mb-8">
             SENTIDO
           </h1>
-          <h5 className="text-3xl font-light md:text-5xl mb-5">
+          <h5 className="text-3xl font-light md:text-4xl mb-5">
             de tudo isso?
           </h5>
         </motion.div>
