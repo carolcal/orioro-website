@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from 'motion/react'
-import logoOriOro from './assets/orioro_logo.svg'
-import { HOME_FADE_OUT } from './scroll'
+import logoOriOro from '../assets/logos/orioro_logo.svg'
+import { HOME_FADE_OUT } from '../scroll'
 
 function Home() {
   const { scrollY } = useScroll()

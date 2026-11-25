@@ -1,9 +1,9 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
-import logoOriOroDots from './assets/orioro_logo_dots.svg'
-import logoOri from './assets/logo_ori.svg'
-import logoOro from './assets/logo_oro.svg'
-import { INTRO_FADE_IN, INTRO_NAME_FADE_IN, INTRO_TEXT_FADE_IN } from './scroll'
+import logoOriOroDots from '../assets/logos/orioro_logo_dots.svg'
+import logoOri from '../assets/logos/logo_ori.svg'
+import logoOro from '../assets/logos/logo_oro.svg'
+import { INTRO_FADE_IN, INTRO_NAME_FADE_IN, INTRO_TEXT_FADE_IN } from '../scroll'
 
 function Introduction() {
   const { scrollY } = useScroll()

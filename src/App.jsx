@@ -1,6 +1,6 @@
-import Home from "./Home";
-import Introduction from "./Introduction";
-import NegativeVideo from "./NegativeVideo";
+import Home from "./sections/Home";
+import Introduction from "./sections/Introduction";
+import NegativeVideo from "./sections/NegativeVideo";
 
 function App() {
   return (

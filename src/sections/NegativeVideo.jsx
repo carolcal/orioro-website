@@ -1,5 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
+import fundoXiadoEscuro from "../assets/images/fundo_xiado_escuro.jpg";
+import noticiasNegativo from "../assets/images/noticias/noticias_negativo.png";
 
 
 // YouTube video ID: the part after "v=" in youtube.com/watch?v=XXXXXXXXXXX
@@ -31,26 +33,26 @@ function NegativeVideo() {
   // Numbers are progress through the section, which ALWAYS goes from 0 (start)
   // to 1 (end) — never above 1. So everything gets a slice of 0→1, in order:
   // (0 → 0.071: Introduction slides up, revealing the video underneath)
-  // (0.071 → 0.23: video alone on screen, ~2 screens of scrolling, before the first text)
+  // (text 1 starts at 0.05, fading in while the Introduction finishes sliding away)
   // text 1 → text 2 → text 3 → text 4 → video fades out → text 5.
   const textOpacity = useTransform(
     scrollYProgress,
-    [0.23, 0.253, 0.317, 0.348],
+    [0.05, 0.073, 0.182, 0.213],
     [0, 1, 1, 0],
   );
   const text2Opacity = useTransform(
     scrollYProgress,
-    [0.371, 0.395, 0.458, 0.489],
+    [0.236, 0.259, 0.368, 0.399],
     [0, 1, 1, 0],
   );
   const text3Opacity = useTransform(
     scrollYProgress,
-    [0.513, 0.537, 0.599, 0.63],
+    [0.422, 0.445, 0.554, 0.585],
     [0, 1, 1, 0],
   );
   const text4Opacity = useTransform(
     scrollYProgress,
-    [0.655, 0.678, 0.741, 0.772],
+    [0.608, 0.631, 0.74, 0.771],
     [0, 1, 1, 0],
   );
   // Only the video fades out, revealing the fundo_xiado_escuro background behind it.
@@ -73,17 +75,20 @@ function NegativeVideo() {
     // -mt-[100vh]: pulled up one screen so the video is already pinned on screen
     // UNDERNEATH the Introduction while the Introduction slides up and away.
     // z-[60]: below the Introduction (z-70), so it really is underneath.
-    // h-[1500vh]: 15 screens of scroll room: 1 for the reveal + 2 of video alone + the five texts
+    // h-[1500vh]: 15 screens of scroll room: 1 for the reveal + the five texts
     // + the video fade out; the video stays pinned (sticky) during it.
     <section
       ref={sectionRef}
       className="relative z-[60] -mt-[100vh] h-[1500vh]"
     >
       {/* Sticky screen: stays stuck to the viewport while the section scrolls by.
-          Background: fundo_xiado_escuro (in public/, so the path starts with "/"),
+          Background: fundo_xiado_escuro (imported from src/assets/images),
           filling the screen (bg-cover) and centered. It shows while the video loads
           and when the video fades out. overflow-hidden crops the video. */}
-      <div className="sticky top-0 h-screen overflow-hidden bg-[url(/fundo_xiado_escuro.jpg)] bg-cover bg-center">
+      <div
+        className="sticky top-0 h-screen overflow-hidden bg-cover bg-center"
+        style={{ backgroundImage: `url(${fundoXiadoEscuro})` }}
+      >
         {/* "Cover" sizing for a 16:9 video: always at least as wide AND as tall
           as the screen, centered, with the excess cropped (like object-fit: cover).
           pointer-events-none makes it a pure background: no clicking/pausing. */}
@@ -97,11 +102,11 @@ function NegativeVideo() {
           className="pointer-events-none absolute top-1/2 left-1/2 h-[max(100vh,56.25vw)] w-[max(100vw,177.78vh)] -translate-x-1/2 -translate-y-1/2 border-0"
         />
 
-        {/* News image (public/noticias_negativo.png), 90% of the screen width, centered.
+        {/* News image (src/assets/images/noticias/noticias_negativo.png), 90% of the screen width, centered.
             top-full: starts right below the screen; newsY moves it up as you scroll.
             Sits above the video and below the texts (texts come later in the markup). */}
         <motion.img
-          src="/noticias_negativo.png"
+          src={noticiasNegativo}
           alt="Notícias"
           className="pointer-events-none absolute top-full left-[5%] w-[90%] max-w-none"
           style={{ y: newsY, opacity: newsOpacity }}
