@@ -1,0 +1,12 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Kanit:wght@300;400&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* Body text (Tailwind's default font-sans) */
+  --font-sans: "Kanit", ui-sans-serif, system-ui, sans-serif;
+  /* Big condensed headlines: use with `font-display` */
+  --font-display: "Anton", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand red (from the logo dots): use as bg-brand-red, text-brand-red, ... */
+  --color-brand-black: #aaa;
+}
