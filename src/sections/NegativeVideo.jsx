@@ -3,7 +3,6 @@ import { motion, useScroll, useTransform } from "motion/react";
 import fundoXiadoEscuro from "../assets/images/fundo_xiado_escuro.jpg";
 import noticiasNegativo from "../assets/images/noticias/noticias_negativo.png";
 
-
 // YouTube video ID: the part after "v=" in youtube.com/watch?v=XXXXXXXXXXX
 // (or after "/embed/"). Only the ID itself, without "?si=..." (that's a share-tracking tag).
 const VIDEO_ID = "e2bbb-6Clhs";
@@ -29,12 +28,27 @@ function NegativeVideo() {
     target: sectionRef,
     offset: ["start start", "end end"],
   });
+  // Only the video fades out, revealing the fundo_xiado_escuro background behind it.
+  const VIDEO_FADE_OUT = [0.796, 0.859];
+  const videoOpacity = useTransform(scrollYProgress, VIDEO_FADE_OUT, [1, 0]);
+  // News image: scrolls up over the video, from the moment the video is fully on
+  // screen (end of the Introduction reveal) until right before the video fades out.
+  // The image starts just below the screen (0%) and ends with its bottom edge at
+  // the bottom of the screen (-100% of its own height): you reach its end exactly
+  // at VIDEO_FADE_OUT[0]. Then it fades out together with the video.
+  const NEWS_SCROLL = [0, VIDEO_FADE_OUT[0]];
+  const newsY = useTransform(scrollYProgress, NEWS_SCROLL, ["0%", "-102%"]);
+  // News image at 80% opacity, fading to 0 together with the video.
+  const newsOpacity = useTransform(scrollYProgress, VIDEO_FADE_OUT, [0.8, 0]);
+
   // Each text: fade in, hold, fade out — all while the screen stays pinned.
   // Numbers are progress through the section, which ALWAYS goes from 0 (start)
   // to 1 (end) — never above 1. So everything gets a slice of 0→1, in order:
   // (0 → 0.071: Introduction slides up, revealing the video underneath)
   // (text 1 starts at 0.05, fading in while the Introduction finishes sliding away)
   // text 1 → text 2 → text 3 → text 4 → video fades out → text 5.
+  // Last text: appears only after the video is gone, over the background,
+  // and stays visible until the section scrolls away.
   const textOpacity = useTransform(
     scrollYProgress,
     [0.05, 0.073, 0.182, 0.213],
@@ -55,21 +69,12 @@ function NegativeVideo() {
     [0.608, 0.631, 0.74, 0.771],
     [0, 1, 1, 0],
   );
-  // Only the video fades out, revealing the fundo_xiado_escuro background behind it.
-  const VIDEO_FADE_OUT = [0.796, 0.859];
-  const videoOpacity = useTransform(scrollYProgress, VIDEO_FADE_OUT, [1, 0]);
-  // News image: scrolls up over the video, from the moment the video is fully on
-  // screen (end of the Introduction reveal) until right before the video fades out.
-  // The image starts just below the screen (0%) and ends with its bottom edge at
-  // the bottom of the screen (-100% of its own height): you reach its end exactly
-  // at VIDEO_FADE_OUT[0]. Then it fades out together with the video.
-  const NEWS_SCROLL = [0, VIDEO_FADE_OUT[0]];
-  const newsY = useTransform(scrollYProgress, NEWS_SCROLL, ['0%', '-102%']);
-  // News image at 80% opacity, fading to 0 together with the video.
-  const newsOpacity = useTransform(scrollYProgress, VIDEO_FADE_OUT, [0.8, 0]);
-  // Last text: appears only after the video is gone, over the background,
-  // and stays visible until the section scrolls away.
-  const text5Opacity = useTransform(scrollYProgress, [0.883, 0.921], [0, 1]);
+
+  const text5Opacity = useTransform(
+    scrollYProgress,
+    [0.882, 0.9, 0.988, 1],
+    [0, 1, 1, 0],
+  );
 
   return (
     // -mt-[100vh]: pulled up one screen so the video is already pinned on screen

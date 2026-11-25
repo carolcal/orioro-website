@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Anton&family=Kanit:wght@300;400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Kanit:ital,wght@0,300;0,400;0,700;0,900;1,300&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -9,4 +9,6 @@
 
   /* Brand red (from the logo dots): use as bg-brand-red, text-brand-red, ... */
   --color-brand-black: #aaa;
+  /* Red of the logo dots: use as text-brand-red, bg-brand-red, ... */
+  --color-brand-red: #fb341d;
 }
