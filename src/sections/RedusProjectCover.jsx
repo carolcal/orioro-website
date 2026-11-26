@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import logoOriOroDots from "../assets/logos/orioro_logo_dots.svg";
 import redusCover from "../assets/images/covers/redus_cover.png";
 
-function RedusProjectCover() {
+function ReDUSProjectCover() {
   const sectionRef = useRef(null);
 
   const { scrollYProgress } = useScroll({
@@ -96,4 +96,4 @@ function RedusProjectCover() {
   );
 }
 
-export default RedusProjectCover;
+export default ReDUSProjectCover;

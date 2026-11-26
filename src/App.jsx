@@ -3,7 +3,9 @@ import Introduction from "./sections/Introduction";
 import NegativeVideo from "./sections/NegativeVideo";
 import CirclesVideo from "./sections/CirclesVideo";
 import ProjectsCover from "./sections/ProjectsCover";
-import RedusProjectCover from "./sections/RedusProjectCover";
+import ReDUSProjectCover from "./sections/ReDUSProjectCover";
+import GeoReDUSProjectCover from "./sections/GeoReDUSProjectCover";
+
 
 function App() {
   return (
@@ -13,7 +15,8 @@ function App() {
       <NegativeVideo />
       <CirclesVideo />
       <ProjectsCover />
-      <RedusProjectCover />
+      <ReDUSProjectCover />
+      <GeoReDUSProjectCover />
     </>
   );
 }
