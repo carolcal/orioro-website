@@ -5,6 +5,7 @@ import CirclesVideo from "./sections/CirclesVideo";
 import ProjectsCover from "./sections/ProjectsCover";
 import ReDUSProjectCover from "./sections/ReDUSProjectCover";
 import GeoReDUSProjectCover from "./sections/GeoReDUSProjectCover";
+import CNPSAProjectCover from "./sections/CNPSAProjectCover";
 
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
       <ProjectsCover />
       <ReDUSProjectCover />
       <GeoReDUSProjectCover />
+      <CNPSAProjectCover />
     </>
   );
 }

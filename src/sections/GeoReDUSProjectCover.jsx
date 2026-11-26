@@ -67,7 +67,8 @@ function GeoReDUSProjectCover() {
           aliquip ex ea commodo consequat.
         </p>
         <a
-          href="#"
+          href="https://www.redus.org.br/georedus?v=v0"
+          target="_blank"
           className="mt-[2.5vh] w-fit bg-white px-[2.5em] py-[0.3em] font-display text-[1.4em] text-black lg:mt-[6vh] lg:px-16 lg:py-3 lg:text-2xl"
         >
           Acessar
