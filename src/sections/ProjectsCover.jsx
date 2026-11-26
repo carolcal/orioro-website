@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import logoOriOroDots from "../assets/logos/orioro_logo_dots.svg";
-import { useIsMd } from "../useIsMd";
+import { useIsLg } from "../useIsLg";
 
 function ProjectsCover() {
   const sectionRef = useRef(null);
@@ -17,13 +17,13 @@ function ProjectsCover() {
     target: sectionRef,
     offset: ["start end", "end start"],
   });
-  // md and up the items are in a row → they move vertically (y, in vh).
+  // lg and up the items are in a row → they move vertically (y, in vh).
   // Phones: they are stacked → they move horizontally (x, in vw).
-  const isMd = useIsMd();
+  const isLg = useIsLg();
 
   // Same idea as textOpacity in NegativeVideo: come in → reach the center (0)
   // → stay → keep going the same way while leaving.
-  // Numbers only: "vh" (md and up) or "vw" (phones) is added below.
+  // Numbers only: "vh" (lg and up) or "vw" (phones) is added below.
   // First word: comes from above (phones: from the left), continues down (right).
   const firstWord = useTransform(scrollYProgress, [0.05, 0.4, 0.5, 1], [-30, 0, 0, 30]);
   // Dots: come from below (phones: from the right), continue up (left).
@@ -50,17 +50,17 @@ function ProjectsCover() {
       ref={sectionRef}
       className="relative z-[76] flex h-screen items-center overflow-hidden bg-white px-6"
     >
-      {/* Phones (below md): flex-col stacks NOSSOS / dots / PROJETOS on top of
+      {/* Phones (below lg): flex-col stacks NOSSOS / dots / PROJETOS on top of
           each other, centered. Each word has the whole width, so the font is
           bigger: text-[min(20vw,12vh)] (12vh cap so the 3 items fit short screens).
-          md and up: md:flex-row puts them in one row. md:flex-1 makes both words
+          lg and up: lg:flex-row puts them in one row. lg:flex-1 makes both words
           take the same space, so the dots stay exactly in the middle of the
           screen; text-right / text-left make the words hug the dots.
           All sizes are in "em" of the font size, so everything scales together. */}
-      <div className="flex w-full flex-col items-center gap-[0.4em] font-display text-[min(20vw,12vh)] leading-none text-black uppercase md:flex-row md:gap-[0.6em] md:text-[min(10vw,18vh)]">
+      <div className="flex w-full flex-col items-center gap-[0.4em] font-display text-[min(20vw,12vh)] leading-none text-black uppercase lg:flex-row lg:gap-[0.6em] lg:text-[min(10vw,18vh)]">
         <motion.h1
-          className="md:flex-1 md:text-right"
-          style={isMd ? { y: firstWordY } : { x: firstWordX }}
+          className="lg:flex-1 lg:text-right"
+          style={isLg ? { y: firstWordY } : { x: firstWordX }}
         >
           Nossos
         </motion.h1>
@@ -70,13 +70,13 @@ function ProjectsCover() {
           // Phones: rotate-90 turns the dots sideways (":" becomes "··").
           // Rotating doesn't change the space the image takes in the layout
           // (still 1.3em tall), so -my-[0.38em] removes the extra empty space
-          // above and below. md and up: no rotation, no negative margin.
-          className="h-[1.3em] max-w-none -my-[0.38em] rotate-90 md:my-0 md:rotate-0"
-          style={isMd ? { y: dotsY } : { x: dotsX }}
+          // above and below. lg and up: no rotation, no negative margin.
+          className="h-[1.3em] max-w-none -my-[0.38em] rotate-90 lg:my-0 lg:rotate-0"
+          style={isLg ? { y: dotsY } : { x: dotsX }}
         />
         <motion.h1
-          className="md:flex-1 md:text-left"
-          style={isMd ? { y: secondWordY } : { x: secondWordX }}
+          className="lg:flex-1 lg:text-left"
+          style={isLg ? { y: secondWordY } : { x: secondWordX }}
         >
           Projetos
         </motion.h1>
