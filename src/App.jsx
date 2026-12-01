@@ -6,7 +6,9 @@ import ProjectsCover from "./sections/ProjectsCover";
 import ReDUSProjectCover from "./sections/ReDUSProjectCover";
 import GeoReDUSProjectCover from "./sections/GeoReDUSProjectCover";
 import CNPSAProjectCover from "./sections/CNPSAProjectCover";
-
+import Operation from "./sections/Operation";
+import Partners from "./sections/Partners"
+import Contact from "./sections/Contact"
 
 function App() {
   return (
@@ -19,6 +21,9 @@ function App() {
       <ReDUSProjectCover />
       <GeoReDUSProjectCover />
       <CNPSAProjectCover />
+      <Operation />
+      <Partners />
+      <Contact />
     </>
   );
 }

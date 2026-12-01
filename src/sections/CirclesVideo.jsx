@@ -1,17 +1,6 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-
-const VIDEO_ID = "e2bbb-6Clhs";
-
-const params = new URLSearchParams({
-  autoplay: "1",
-  mute: "1",
-  loop: "1",
-  playlist: VIDEO_ID,
-  controls: "0",
-  playsinline: "1", // don't force fullscreen on iPhone
-  rel: "0",
-});
+import circlesVideo from "../assets/videos/orioro-circulos_v3.webm";
 
 function CirclesVideo() {
   const sectionRef = useRef(null);
@@ -36,13 +25,15 @@ function CirclesVideo() {
       {/* Sticky screen: video + text stay pinned while the section scrolls by.
           overflow-hidden crops the oversized ("cover") video to the screen. */}
       <div className="sticky top-0 h-screen overflow-hidden bg-black">
-        <motion.iframe
-          src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?${params}`}
-          title="OriOro video"
-          allow="autoplay; encrypted-media; picture-in-picture"
-          // YouTube needs the referrer to identify the embedding site; without it some videos refuse to play
-          referrerPolicy="strict-origin-when-cross-origin"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[max(100vh,56.25vw)] w-[max(100vw,177.78vh)] -translate-x-1/2 -translate-y-1/2 border-0"
+        {/* Background video: autoplay only works when muted; playsInline keeps
+            iPhones from forcing fullscreen. object-cover crops it to fill the screen. */}
+        <video
+          src={circlesVideo}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         />
 
         <motion.div

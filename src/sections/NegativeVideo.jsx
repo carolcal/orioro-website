@@ -2,22 +2,10 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import fundoXiadoEscuro from "../assets/images/fundo_xiado_escuro.jpg";
 import noticiasNegativo from "../assets/images/noticias/noticias_negativo.png";
-
-// YouTube video ID: the part after "v=" in youtube.com/watch?v=XXXXXXXXXXX
-// (or after "/embed/"). Only the ID itself, without "?si=..." (that's a share-tracking tag).
-const VIDEO_ID = "e2bbb-6Clhs";
-
-// autoplay only works in browsers when the video is muted.
-// loop needs playlist=<same id> to actually repeat a single video.
-const params = new URLSearchParams({
-  autoplay: "1",
-  mute: "1",
-  loop: "1",
-  playlist: VIDEO_ID,
-  controls: "0",
-  playsinline: "1", // don't force fullscreen on iPhone
-  rel: "0",
-});
+// video1_scroll.mp4: copy of video1.mp4 made for scrolling (720p, no audio,
+// a complete picture every 6 frames so jumping around is smooth).
+import video1 from "../assets/videos/orioro_video1-low.mp4";
+import ScrollVideo from "../components/ScrollVideo";
 
 function NegativeVideo() {
   const sectionRef = useRef(null);
@@ -31,6 +19,10 @@ function NegativeVideo() {
   // Only the video fades out, revealing the fundo_xiado_escuro background behind it.
   const VIDEO_FADE_OUT = [0.796, 0.859];
   const videoOpacity = useTransform(scrollYProgress, VIDEO_FADE_OUT, [1, 0]);
+  // Which moment of the video to show: the video goes from its first frame (0)
+  // to its last frame (1) during the whole time it's on screen, from the start
+  // of this section until it has faded out. Scrolling up rewinds it.
+  const videoProgress = useTransform(scrollYProgress, [0, VIDEO_FADE_OUT[1]], [0, 1]);
   // News image: scrolls up over the video, from the moment the video is fully on
   // screen (end of the Introduction reveal) until right before the video fades out.
   // The image starts just below the screen (0%) and ends with its bottom edge at
@@ -94,17 +86,16 @@ function NegativeVideo() {
         className="sticky top-0 h-screen overflow-hidden bg-cover bg-center"
         style={{ backgroundImage: `url(${fundoXiadoEscuro})` }}
       >
-        {/* "Cover" sizing for a 16:9 video: always at least as wide AND as tall
-          as the screen, centered, with the excess cropped (like object-fit: cover).
-          pointer-events-none makes it a pure background: no clicking/pausing. */}
-        <motion.iframe
+        {/* Video controlled by the scroll (see src/components/ScrollVideo.jsx).
+            absolute inset-0 h-full w-full: fills the whole screen.
+            object-cover: crops the video (instead of squashing it) so it always
+            covers the screen, whatever its shape.
+            pointer-events-none: a pure background, nothing to click. */}
+        <ScrollVideo
+          src={video1}
+          progress={videoProgress}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           style={{ opacity: videoOpacity }}
-          src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?${params}`}
-          title="OriOro video"
-          allow="autoplay; encrypted-media; picture-in-picture"
-          // YouTube needs the referrer to identify the embedding site; without it some videos refuse to play
-          referrerPolicy="strict-origin-when-cross-origin"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[max(100vh,56.25vw)] w-[max(100vw,177.78vh)] -translate-x-1/2 -translate-y-1/2 border-0"
         />
 
         {/* News image (src/assets/images/noticias/noticias_negativo.png), 90% of the screen width, centered.

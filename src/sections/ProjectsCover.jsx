@@ -25,11 +25,23 @@ function ProjectsCover() {
   // → stay → keep going the same way while leaving.
   // Numbers only: "vh" (lg and up) or "vw" (phones) is added below.
   // First word: comes from above (phones: from the left), continues down (right).
-  const firstWord = useTransform(scrollYProgress, [0.05, 0.4, 0.5, 1], [-30, 0, 0, 30]);
+  const firstWord = useTransform(
+    scrollYProgress,
+    [0.05, 0.4, 0.5, 1],
+    [-30, 0, 0, 30],
+  );
   // Dots: come from below (phones: from the right), continue up (left).
-  const dots = useTransform(scrollYProgress, [0.05, 0.35, 0.5, 1], [30, 0, 0, -20]);
+  const dots = useTransform(
+    scrollYProgress,
+    [0.05, 0.35, 0.5, 1],
+    [30, 0, 0, -20],
+  );
   // Second word: comes from below (phones: from the right), continues up (left).
-  const secondWord = useTransform(scrollYProgress, [0.15, 0.45, 0.5, 1], [50, 0, 0, -70]);
+  const secondWord = useTransform(
+    scrollYProgress,
+    [0.15, 0.45, 0.5, 1],
+    [50, 0, 0, -70],
+  );
 
   // Add the unit: vh for moving vertically, vw for moving horizontally.
   const firstWordY = useTransform(firstWord, (v) => `${v}vh`);
