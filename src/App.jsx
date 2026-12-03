@@ -1,3 +1,4 @@
+import Navbar from "./components/Navbar";
 import Home from "./sections/Home";
 import Introduction from "./sections/Introduction";
 import NegativeVideo from "./sections/NegativeVideo";
@@ -13,6 +14,7 @@ import Contact from "./sections/Contact"
 function App() {
   return (
     <>
+      <Navbar />
       <Home />
       <Introduction />
       <NegativeVideo />

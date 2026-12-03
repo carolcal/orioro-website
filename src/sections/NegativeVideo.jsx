@@ -83,6 +83,7 @@ function NegativeVideo() {
           filling the screen (bg-cover) and centered. It shows while the video loads
           and when the video fades out. overflow-hidden crops the video. */}
       <div
+        data-nav="dark"
         className="sticky top-0 h-screen overflow-hidden bg-cover bg-center"
         style={{ backgroundImage: `url(${fundoXiadoEscuro})` }}
       >

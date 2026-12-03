@@ -29,6 +29,7 @@ function GeoReDUSProjectCover() {
     // lg and up: two halves side by side (image | text).
     // Phones: image on top, text below.
     <section
+      data-nav="dark"
       ref={sectionRef}
       className="relative z-[76] flex h-screen flex-col overflow-hidden bg-black lg:flex-row"
     >

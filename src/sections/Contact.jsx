@@ -86,6 +86,8 @@ function Contact() {
     // ref={sectionRef}: tells useScroll which element to measure. Without it,
     // scrollYProgress never changes and the title never moves.
     <section
+      id="contato"
+      data-nav="dark"
       ref={sectionRef}
       className="relative z-[76] flex min-h-screen flex-col gap-10 overflow-hidden bg-black px-8 py-16 text-white lg:flex-row lg:items-center lg:gap-[8vw] lg:py-[2.5vh] lg:pr-[8vw] lg:pl-[6vw]"
     >

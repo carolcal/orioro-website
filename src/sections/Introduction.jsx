@@ -27,6 +27,7 @@ function Introduction() {
           bg-white + z-[70]: an opaque layer ON TOP of NegativeVideo (z-60), so the
           video is hidden underneath until this layer slides up (y) and away. */}
       <motion.div
+        data-nav="light"
         className="pointer-events-none fixed inset-0 z-[70] flex flex-col items-center bg-white px-6 pt-6 text-center"
         style={{ y }}
       >
@@ -55,7 +56,7 @@ function Introduction() {
           logo sits in exactly the same spot.
           "ori" and "oro" slide up with the Introduction (same y), but the DOTS have
           no y: they stay fixed in the same place on screen during NegativeVideo. */}
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-[75] flex flex-col items-center px-6 pt-6">
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-[75] flex flex-col items-center px-6 pt-6 mt-15">
         {/* Three columns: [ ori | dots | oro ].
             The two side columns are equal (1fr each), so the dots always sit
             exactly at the center of the screen, whatever the widths of the words.

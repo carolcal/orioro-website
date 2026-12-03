@@ -12,3 +12,11 @@
   /* Red of the logo dots: use as text-brand-red, bg-brand-red, ... */
   --color-brand-red: #fb341d;
 }
+
+/* Menu links (#projetos, ...) glide to their section instead of jumping.
+   Only for people who haven't asked their system to reduce motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

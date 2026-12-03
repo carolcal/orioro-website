@@ -24,7 +24,7 @@ function CirclesVideo() {
     <section ref={sectionRef} className="relative z-[60] h-[300vh]">
       {/* Sticky screen: video + text stay pinned while the section scrolls by.
           overflow-hidden crops the oversized ("cover") video to the screen. */}
-      <div className="sticky top-0 h-screen overflow-hidden bg-black">
+      <div data-nav="dark" className="sticky top-0 h-screen overflow-hidden bg-black">
         {/* Background video: autoplay only works when muted; playsInline keeps
             iPhones from forcing fullscreen. object-cover crops it to fill the screen. */}
         <video

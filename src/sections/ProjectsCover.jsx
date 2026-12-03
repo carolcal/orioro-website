@@ -59,6 +59,7 @@ function ProjectsCover() {
     // overflow-hidden: while the words are still far up/down, the parts outside
     // this white section are cut off (so NOSSOS doesn't show over the video).
     <section
+      id="projetos"
       ref={sectionRef}
       className="relative z-[76] flex h-screen items-center overflow-hidden bg-white px-6"
     >
