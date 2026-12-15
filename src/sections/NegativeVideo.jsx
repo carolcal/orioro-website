@@ -28,15 +28,26 @@ function NegativeVideo() {
     [0, VIDEO_FADE_OUT[1]],
     [0, 1],
   );
-  // News image: scrolls up over the video, from the moment the video is fully on
-  // screen (end of the Introduction reveal) until right before the video fades out.
-  // The image starts just below the screen (0%) and ends with its bottom edge at
-  // the bottom of the screen (-100% of its own height): you reach its end exactly
-  // at VIDEO_FADE_OUT[0]. Then it fades out together with the video.
-  const NEWS_SCROLL = [0, VIDEO_FADE_OUT[0]];
-  const newsY = useTransform(scrollYProgress, NEWS_SCROLL, ["0%", "-102%"]);
-  // News image at 80% opacity, fading to 0 together with the video.
-  const newsOpacity = useTransform(scrollYProgress, VIDEO_FADE_OUT, [0.8, 0]);
+  // News: moves up at EXACTLY the scroll speed (1px of scroll = 1px up), as if
+  // glued to the bottom of the Introduction's white layer, which slides up at
+  // scroll speed too. The section is h-[1800vh] and progress 0→1 covers its
+  // height minus one screen = 1700vh of scrolling. (Change this if h-[1800vh]
+  // changes.)
+  const SCROLL_LENGTH_VH = 1500;
+  const newsY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    ["0vh", `-${SCROLL_LENGTH_VH}vh`],
+  );
+  // How tall the news layer is: enough to still cover the screen until the
+  // video (and the news) have fully faded out.
+  const NEWS_HEIGHT_VH = Math.ceil(VIDEO_FADE_OUT[1] * SCROLL_LENGTH_VH);
+  // How many copies of the news image are stacked. More than any screen needs
+  // (even a tall, narrow phone); the extra ones are cut off by overflow-hidden.
+  const NEWS_COPIES = 12;
+  // News image fully visible (so the blend gives the full negative, see below),
+  // fading to 0 together with the video.
+  const newsOpacity = useTransform(scrollYProgress, VIDEO_FADE_OUT, [1, 0]);
 
   // Each text: fade in, hold, fade out — all while the screen stays pinned.
   // Numbers are progress through the section, which ALWAYS goes from 0 (start)
@@ -117,15 +128,41 @@ function NegativeVideo() {
           style={{ opacity: videoOpacity }}
         />
 
-        {/* News image (src/assets/images/noticias/noticias_negativo.png), 90% of the screen width, centered.
-            top-full: starts right below the screen; newsY moves it up as you scroll.
-            Sits above the video and below the texts (texts come later in the markup). */}
-        <motion.img
-          src={noticias}
-          alt="Notícias"
-          className="pointer-events-none absolute top-full left-[5%] w-[90%] max-w-none"
-          style={{ y: newsY, opacity: newsOpacity }}
-        />
+        {/* News (src/assets/images/noticias/noticias.png), repeated downwards:
+            NEWS_COPIES copies stacked one below the other.
+            gap-[10vw]: the empty space between one copy and the next (so the
+            last news of a copy doesn't touch the first of the next). In vw, so
+            it shrinks with the image on small screens.
+            Each copy is as wide as the layer, height in proportion. The layer is
+            NEWS_HEIGHT_VH tall (in screen heights) and overflow-hidden, so
+            taller/narrower screens show more copies.
+            top-full: starts right below the screen, i.e. right under the bottom
+            edge of the Introduction; newsY moves it up at scroll speed, so it
+            rises together with the Introduction and keeps going at that speed.
+            Sits above the video and below the texts (texts come later in the markup).
+            mix-blend-difference: each color of the image is "subtracted" from the
+            video behind it. White cards → the exact NEGATIVE of the video, blue text
+            → a shifted negative, transparent gaps → the normal video. It follows the
+            video live as it moves. (For a softer negative, try mix-blend-exclusion.) */}
+        <motion.div
+          role="img"
+          aria-label="Notícias"
+          className="pointer-events-none absolute my-10 top-full left-[-5%] flex w-[110%] flex-col gap-[10vw] overflow-hidden mix-blend-difference lg:left-[2.5%] lg:w-[95%]"
+          style={{
+            y: newsY,
+            opacity: newsOpacity,
+            height: `${NEWS_HEIGHT_VH}vh`,
+          }}
+        >
+          {Array.from({ length: NEWS_COPIES }, (_, i) => (
+            <img
+              key={i}
+              src={noticias}
+              alt=""
+              className="block w-full max-w-none shrink-0"
+            />
+          ))}
+        </motion.div>
 
         {/* Text over the video, centered on screen.
             py-[calc(min(72px,10vw)+3.5rem)]: keeps the texts out of the logo area.
