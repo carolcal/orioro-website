@@ -1,14 +1,17 @@
 import { useEffect } from "react";
 import { animate } from "motion/react";
 
-// Slide scrolling for the sections marked with `data-slide`
-// (CirclesVideo → Contact). One scroll (mouse wheel, trackpad swipe, finger
-// swipe, arrow keys / Page Down / Space) glides the page to the next or
-// previous slide, framed on the whole screen.
-//
-// Above the first slide (Home, Introduction, NegativeVideo) the page scrolls
-// normally. The last screen of NegativeVideo (just above CirclesVideo) is
-// a stop too: scrolling up from there goes back to normal scrolling.
+// Slide scrolling. One scroll (mouse wheel, trackpad swipe, finger swipe,
+// arrow keys / Page Down / Space) glides the page to the next or previous stop.
+// Stops:
+// - sections marked `data-slide` (CirclesVideo → Contact), framed on the
+//   whole screen;
+// - invisible markers marked `data-scroll-stop`: the page stops with the
+//   marker at the top of the screen (NegativeVideo's texts 5 and 6).
+// Above the `data-scroll-free-end` marker (or the first stop, if there's no
+// such marker) the page scrolls normally. A scroll that would cross it glides
+// to the first stop instead; scrolling up from the first stop goes back to
+// normal scrolling.
 
 // Tweak these to change the feel:
 const DURATION = 1.2; // seconds the glide to the next slide takes
@@ -41,21 +44,36 @@ export function useSlideScroll() {
     // in direction dir (1 = down, -1 = up). null = no stop that way: let the
     // browser scroll normally.
     const findTarget = (dir, delta = 0) => {
+      const pageTop = (el) => el.getBoundingClientRect().top + window.scrollY;
       const slides = [...document.querySelectorAll("[data-slide]")].map(
         (el) => {
-          const top = el.getBoundingClientRect().top + window.scrollY;
+          const top = pageTop(el);
           return { top, bottom: top + el.offsetHeight };
         },
       );
-      if (!slides.length) return null;
       const y = window.scrollY;
       const vh = window.innerHeight;
-      const entry = slides[0].top - vh; // last screen of NegativeVideo
 
-      // Above the slides: scroll normally. But if this scroll would go past
-      // the last screen of NegativeVideo, glide into the first slide instead.
-      if (y < entry - 1) {
-        return dir > 0 && y + delta > entry ? slides[0].top : null;
+      // All the places the page can stop at: the markers, each slide's top
+      // and, for slides taller than the screen, their bottom too.
+      const stops = [...document.querySelectorAll("[data-scroll-stop]")].map(
+        pageTop,
+      );
+      for (const s of slides) {
+        stops.push(s.top);
+        if (s.bottom - s.top > vh + 1) stops.push(s.bottom - vh);
+      }
+      if (!stops.length) return null;
+      stops.sort((a, b) => a - b);
+
+      // Before the stops: scroll normally. But if this scroll would cross the
+      // end of the free zone, glide to the first stop instead.
+      const freeEndEl = document.querySelector("[data-scroll-free-end]");
+      const freeEnd = freeEndEl ? pageTop(freeEndEl) : stops[0];
+      if (y < freeEnd - 1) {
+        return dir > 0 && y + delta > freeEnd
+          ? (stops.find((t) => t > y + 1) ?? null)
+          : null;
       }
 
       // A slide taller than the screen (Operation/Partners/Contact on phones):
@@ -66,13 +84,6 @@ export function useSlideScroll() {
         if (dir < 0 && y > current.top + 1) return null;
       }
 
-      // All the places the page can stop at: the last screen of NegativeVideo,
-      // each slide's top and, for tall slides, their bottom too.
-      const stops = [entry];
-      for (const s of slides) {
-        stops.push(s.top);
-        if (s.bottom - s.top > vh + 1) stops.push(s.bottom - vh);
-      }
       const target =
         dir > 0
           ? stops.find((t) => t > y + 1)

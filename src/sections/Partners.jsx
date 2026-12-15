@@ -2,7 +2,6 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useIsLg } from "../useIsLg";
 
-
 // The two scroll effects, same idea as ProjectsCover: come in → reach the
 // center (0) → stay → keep going the same way while leaving.
 // input: moments of the scroll progress. output: how far the element is moved
@@ -36,25 +35,25 @@ const PHONE_FROM_RIGHT = {
 //   the screen until its bottom leaves it) and moves horizontally (x).
 // flipY: for elements turned upside down (rotate-180), whose movement is also
 //   upside down; -v turns it back.
-function Slide({ as: Component, lgEffect, phoneEffect, sectionProgress, flipY = false, ...props }) {
+function Slide({
+  as: Component,
+  lgEffect,
+  phoneEffect,
+  sectionProgress,
+  flipY = false,
+  ...props
+}) {
   const ref = useRef(null);
   const isLg = useIsLg();
-
-  const { scrollYProgress: ownProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
 
   // Hooks can't be called conditionally, so both versions are created and the
   // right one is picked below.
   const lgMove = useTransform(sectionProgress, lgEffect.input, lgEffect.output);
-  const phoneMove = useTransform(ownProgress, phoneEffect.input, phoneEffect.output);
 
   // Add the unit: vh for moving vertically, vw for moving horizontally.
   const y = useTransform(lgMove, (v) => `${flipY ? -v : v}vh`);
-  const x = useTransform(phoneMove, (v) => `${v}vw`);
 
-  return <Component ref={ref} style={isLg ? { y } : { x }} {...props} />;
+  return <Component ref={ref} style={isLg ? { y } : null} {...props} />;
 }
 
 function Partners() {
@@ -97,9 +96,6 @@ function Partners() {
       >
         PARCEIROS
       </Slide>
-
-      
-
     </section>
   );
 }

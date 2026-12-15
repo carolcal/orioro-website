@@ -1,6 +1,7 @@
 import { Fragment, useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import logoOriOroDots from "../assets/logos/orioro_logo_dots.svg";
+import { useIsLg } from "../useIsLg";
 
 // A project slide: the cover image on one half, the text on the other, with
 // the ori:oro dots centered on the line between them.
@@ -26,6 +27,8 @@ function ProjectCover({
   reverse = false,
 }) {
   const sectionRef = useRef(null);
+
+  const isLg = useIsLg();
 
   // 0 = the section starts entering the screen, 0.5 = it fills the screen,
   // 1 = it has left the screen.
@@ -62,7 +65,7 @@ function ProjectCover({
         src={image}
         alt={title}
         className="h-full w-full object-cover"
-        style={{ scale: imageScale }}
+        style={isLg ? { scale: imageScale } : null}
       />
     </div>
   );
@@ -81,7 +84,7 @@ function ProjectCover({
   const textHalf = (
     <motion.div
       className={`flex h-1/2 shrink-0 flex-col justify-center px-8 pt-[min(7vw,7vh)] text-[min(3.7vw,2.1vh)] lg:h-full lg:w-1/2 lg:px-[8vw] lg:py-[10vh] lg:text-base ${reverse ? "text-white" : ""}`}
-      style={{ y: textY }}
+      style={isLg ? { y: textY } : null}
     >
       <p className="text-[1.1em] font-light italic lg:text-xl">
         {tags.map((tag, i) => (
@@ -130,11 +133,11 @@ function ProjectCover({
           -translate-1/2 pulls them back by half their own size), which is where
           the two halves meet, so the image edge cuts through the middle of the dots.
           z-10 puts them on top of the image.
-          Phones: rotate-90 lays them sideways, on the line between image and text. */}
+          hidden lg:block: only on lg and up; smaller screens show no dots. */}
       <img
         src={logoOriOroDots}
         alt=""
-        className="pointer-events-none absolute top-1/2 left-1/2 z-10 h-[min(30vh,30vw)] max-w-none -translate-x-1/2 -translate-y-1/2 rotate-90 lg:rotate-0"
+        className="pointer-events-none absolute top-1/2 left-1/2 z-10 hidden h-[min(30vh,30vw)] max-w-none -translate-x-1/2 -translate-y-1/2 lg:block"
       />
 
       {reverse ? imageHalf : textHalf}

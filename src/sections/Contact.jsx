@@ -47,25 +47,14 @@ function Slide({
   const ref = useRef(null);
   const isLg = useIsLg();
 
-  const { scrollYProgress: ownProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-
   // Hooks can't be called conditionally, so both versions are created and the
   // right one is picked below.
   const lgMove = useTransform(sectionProgress, lgEffect.input, lgEffect.output);
-  const phoneMove = useTransform(
-    ownProgress,
-    phoneEffect.input,
-    phoneEffect.output,
-  );
 
   // Add the unit: vh for moving vertically, vw for moving horizontally.
   const y = useTransform(lgMove, (v) => `${flipY ? -v : v}vh`);
-  const x = useTransform(phoneMove, (v) => `${v}vw`);
 
-  return <Component ref={ref} style={isLg ? { y } : { x }} {...props} />;
+  return <Component ref={ref} style={isLg ? { y } : null} {...props} />;
 }
 
 function Contact() {

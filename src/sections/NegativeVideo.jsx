@@ -66,16 +66,24 @@ function NegativeVideo() {
     [0, 1, 1, 0],
   );
 
-  const text5Opacity = useTransform(
-    scrollYProgress,
-    [0.726, 0.745, 0.835, 0.861],
-    [0, 1, 1, 0],
-  );
-  const text6Opacity = useTransform(
-    scrollYProgress,
-    [0.88, 0.899, 0.988, 1],
-    [0, 1, 1, 0],
-  );
+  const TEXT5 = [0.726, 0.745, 0.835, 0.861];
+  const TEXT6 = [0.88, 0.899, 0.988, 1];
+  const text5Opacity = useTransform(scrollYProgress, TEXT5, [0, 1, 1, 0]);
+  const text6Opacity = useTransform(scrollYProgress, TEXT6, [0, 1, 1, 0]);
+
+  // Texts 5 and 6 work like slides (see src/useSlideScroll.js): once the video
+  // has faded out, one scroll glides to text 5 (centered in its "fully
+  // visible" stretch), the next to text 6, the next on to CirclesVideo.
+  // Before that (video, texts 1–4) the page scrolls freely.
+  // The markers below are invisible points placed at those progress values.
+  const SCROLL_FREE_END = VIDEO_FADE_OUT[1];
+  const SCROLL_STOPS = [
+    (TEXT5[1] + TEXT5[2]) / 2, // text 5 fully visible
+    (TEXT6[1] + TEXT6[2]) / 2, // text 6 fully visible
+  ];
+  // Progress p → place in the section: p = 0 is its top, p = 1 is one screen
+  // above its bottom (100% = the section's height).
+  const atProgress = (p) => ({ top: `calc(${p} * (100% - 100vh))` });
 
   return (
     // -mt-[100vh]: pulled up one screen so the video is already pinned on screen
@@ -238,6 +246,23 @@ function NegativeVideo() {
           </h1>
         </motion.div>
       </div>
+
+      {/* Invisible scroll markers (see "Texts 5 and 6 work like slides"). */}
+      <div
+        data-scroll-free-end
+        aria-hidden
+        className="pointer-events-none absolute left-0 h-px w-px"
+        style={atProgress(SCROLL_FREE_END)}
+      />
+      {SCROLL_STOPS.map((p) => (
+        <div
+          key={p}
+          data-scroll-stop
+          aria-hidden
+          className="pointer-events-none absolute left-0 h-px w-px"
+          style={atProgress(p)}
+        />
+      ))}
     </section>
   );
 }
