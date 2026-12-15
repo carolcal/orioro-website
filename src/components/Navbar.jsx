@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 // The menu items. id = the id of the section each one scrolls to
 // (set on the <section> of each file in src/sections).
 const ITEMS = [
+  { label: "Início", id: "home" },
   { label: "Projetos", id: "projetos" },
   { label: "Atuação", id: "atuacao" },
   { label: "Parceiros", id: "parceiros" },

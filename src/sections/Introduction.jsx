@@ -3,13 +3,13 @@ import { motion, useScroll, useTransform } from 'motion/react'
 import logoOriOroDots from '../assets/logos/orioro_logo_dots.svg'
 import logoOri from '../assets/logos/logo_ori.svg'
 import logoOro from '../assets/logos/logo_oro.svg'
-import { INTRO_FADE_IN, INTRO_NAME_FADE_IN, INTRO_TEXT_FADE_IN } from '../scroll'
+import { INTRO_FADE_IN } from '../scroll'
 
 function Introduction() {
   const { scrollY } = useScroll()
   const dotsOpacity = useTransform(scrollY, INTRO_FADE_IN, [0, 1])
-  const nameOpacity = useTransform(scrollY, INTRO_NAME_FADE_IN, [0, 1])
-  const textOpacity = useTransform(scrollY, INTRO_TEXT_FADE_IN, [0, 1])
+  const nameOpacity = useTransform(scrollY, INTRO_FADE_IN, [0, 1])
+  const textOpacity = useTransform(scrollY, INTRO_FADE_IN, [0, 1])
 
   // Slide up at the end: progress 0 when the bottom of this section reaches the
   // bottom of the screen, 1 when it reaches the top (one screen of scrolling).
@@ -56,7 +56,7 @@ function Introduction() {
           logo sits in exactly the same spot.
           "ori" and "oro" slide up with the Introduction (same y), but the DOTS have
           no y: they stay fixed in the same place on screen during NegativeVideo. */}
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-[75] flex flex-col items-center px-6 pt-6 mt-15">
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-[75] flex flex-col items-center px-6 pt-6 mt-20">
         {/* Three columns: [ ori | dots | oro ].
             The two side columns are equal (1fr each), so the dots always sit
             exactly at the center of the screen, whatever the widths of the words.
@@ -78,7 +78,7 @@ function Introduction() {
           <motion.img
             src={logoOriOroDots}
             alt=""
-            className="h-[0.5em] max-w-none"
+            className="h-[0.75em] max-w-none"
             style={{ opacity: dotsOpacity }}
           />
           <motion.img

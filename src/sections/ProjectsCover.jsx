@@ -44,12 +44,9 @@ function ProjectsCover() {
   );
 
   // Add the unit: vh for moving vertically, vw for moving horizontally.
-  const firstWordY = useTransform(firstWord, (v) => `${v}vh`);
-  const firstWordX = useTransform(firstWord, (v) => `${v}vw`);
-  const dotsY = useTransform(dots, (v) => `${v}vh`);
-  const dotsX = useTransform(dots, (v) => `${v}vw`);
-  const secondWordY = useTransform(secondWord, (v) => `${v}vh`);
-  const secondWordX = useTransform(secondWord, (v) => `${v}vw`);
+  const firstWordStyle = useTransform(firstWord, (v) => `${v}vh`);
+  const dotsStyle = useTransform(dots, (v) => `${v}vh`);
+  const secondWordStyle = useTransform(secondWord, (v) => `${v}vh`);
 
   return (
     // z-[76]: above the fixed logo layer from the Introduction (z-75).
@@ -59,6 +56,7 @@ function ProjectsCover() {
     // overflow-hidden: while the words are still far up/down, the parts outside
     // this white section are cut off (so NOSSOS doesn't show over the video).
     <section
+      data-slide
       id="projetos"
       ref={sectionRef}
       className="relative z-[76] flex h-screen items-center overflow-hidden bg-white px-6"
@@ -73,7 +71,7 @@ function ProjectsCover() {
       <div className="flex w-full flex-col items-center gap-[0.4em] font-display text-[min(20vw,12vh)] leading-none text-black uppercase lg:flex-row lg:gap-[0.6em] lg:text-[min(10vw,18vh)]">
         <motion.h1
           className="lg:flex-1 lg:text-right"
-          style={isLg ? { y: firstWordY } : { x: firstWordX }}
+          style={isLg ? { y: firstWordStyle } : null}
         >
           Nossos
         </motion.h1>
@@ -84,12 +82,12 @@ function ProjectsCover() {
           // Rotating doesn't change the space the image takes in the layout
           // (still 1.3em tall), so -my-[0.38em] removes the extra empty space
           // above and below. lg and up: no rotation, no negative margin.
-          className="h-[1.3em] max-w-none -my-[0.38em] rotate-90 lg:my-0 lg:rotate-0"
-          style={isLg ? { y: dotsY } : { x: dotsX }}
+          className="h-[1.3em] max-w-none -my-[0.38em] my-3 lg:my-0 lg:rotate-0"
+          style={isLg ? { y: dotsStyle } : null}
         />
         <motion.h1
           className="lg:flex-1 lg:text-left"
-          style={isLg ? { y: secondWordY } : { x: secondWordX }}
+          style={isLg ? { y: secondWordStyle } : null}
         >
           Projetos
         </motion.h1>

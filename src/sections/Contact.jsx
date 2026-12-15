@@ -86,6 +86,7 @@ function Contact() {
     // ref={sectionRef}: tells useScroll which element to measure. Without it,
     // scrollYProgress never changes and the title never moves.
     <section
+      data-slide
       id="contato"
       data-nav="dark"
       ref={sectionRef}
@@ -104,7 +105,7 @@ function Contact() {
         phoneEffect={PHONE_FROM_LEFT}
         sectionProgress={scrollYProgress}
         flipY
-        className="font-display text-[min(22vw,16vh)] leading-none uppercase lg:rotate-180 lg:text-[28vh] lg:leading-[0.85] lg:[writing-mode:vertical-rl]"
+        className="font-display text-[min(22vw,16vh)] leading-none uppercase lg:rotate-180 lg:text-[26vh] lg:leading-[0.85] lg:[writing-mode:vertical-rl]"
       >
         Contato
       </Slide>

@@ -13,6 +13,13 @@
   --color-brand-red: #fb341d;
 }
 
+/* No rubber-band bounce past the top/bottom of the page (trackpads, phones):
+   otherwise scrolling past Contact pulls the page up and shows a white gap. */
+html {
+  overscroll-behavior-y: none;
+  background: #000; /* in case a browser still bounces: show black, not white */
+}
+
 /* Menu links (#projetos, ...) glide to their section instead of jumping.
    Only for people who haven't asked their system to reduce motion. */
 @media (prefers-reduced-motion: no-preference) {

@@ -16,13 +16,18 @@ function NegativeVideo() {
     target: sectionRef,
     offset: ["start start", "end end"],
   });
+
   // Only the video fades out, revealing the fundo_xiado_escuro background behind it.
-  const VIDEO_FADE_OUT = [0.796, 0.859];
+  const VIDEO_FADE_OUT = [0.656, 0.707];
   const videoOpacity = useTransform(scrollYProgress, VIDEO_FADE_OUT, [1, 0]);
   // Which moment of the video to show: the video goes from its first frame (0)
   // to its last frame (1) during the whole time it's on screen, from the start
   // of this section until it has faded out. Scrolling up rewinds it.
-  const videoProgress = useTransform(scrollYProgress, [0, VIDEO_FADE_OUT[1]], [0, 1]);
+  const videoProgress = useTransform(
+    scrollYProgress,
+    [0, VIDEO_FADE_OUT[1]],
+    [0, 1],
+  );
   // News image: scrolls up over the video, from the moment the video is fully on
   // screen (end of the Introduction reveal) until right before the video fades out.
   // The image starts just below the screen (0%) and ends with its bottom edge at
@@ -36,35 +41,39 @@ function NegativeVideo() {
   // Each text: fade in, hold, fade out — all while the screen stays pinned.
   // Numbers are progress through the section, which ALWAYS goes from 0 (start)
   // to 1 (end) — never above 1. So everything gets a slice of 0→1, in order:
-  // (0 → 0.071: Introduction slides up, revealing the video underneath)
-  // (text 1 starts at 0.05, fading in while the Introduction finishes sliding away)
-  // text 1 → text 2 → text 3 → text 4 → video fades out → text 5.
-  // Last text: appears only after the video is gone, over the background,
-  // and stays visible until the section scrolls away.
+  // (0 → 0.059: Introduction slides up, revealing the video underneath)
+  // (text 1 starts at 0.041, fading in while the Introduction finishes sliding away)
+  // text 1 → text 2 → text 3 → text 4 → video fades out → text 5 → text 6.
+  // Texts 5 and 6: appear only after the video is gone, over the dark background.
   const textOpacity = useTransform(
     scrollYProgress,
-    [0.05, 0.073, 0.182, 0.213],
+    [0.041, 0.06, 0.15, 0.175],
     [0, 1, 1, 0],
   );
   const text2Opacity = useTransform(
     scrollYProgress,
-    [0.236, 0.259, 0.368, 0.399],
+    [0.194, 0.213, 0.303, 0.329],
     [0, 1, 1, 0],
   );
   const text3Opacity = useTransform(
     scrollYProgress,
-    [0.422, 0.445, 0.554, 0.585],
+    [0.348, 0.367, 0.456, 0.482],
     [0, 1, 1, 0],
   );
   const text4Opacity = useTransform(
     scrollYProgress,
-    [0.608, 0.631, 0.74, 0.771],
+    [0.501, 0.52, 0.609, 0.635],
     [0, 1, 1, 0],
   );
 
   const text5Opacity = useTransform(
     scrollYProgress,
-    [0.882, 0.9, 0.988, 1],
+    [0.726, 0.745, 0.835, 0.861],
+    [0, 1, 1, 0],
+  );
+  const text6Opacity = useTransform(
+    scrollYProgress,
+    [0.88, 0.899, 0.988, 1],
     [0, 1, 1, 0],
   );
 
@@ -72,11 +81,11 @@ function NegativeVideo() {
     // -mt-[100vh]: pulled up one screen so the video is already pinned on screen
     // UNDERNEATH the Introduction while the Introduction slides up and away.
     // z-[60]: below the Introduction (z-70), so it really is underneath.
-    // h-[1500vh]: 15 screens of scroll room: 1 for the reveal + the five texts
+    // h-[1800vh]: 18 screens of scroll room: 1 for the reveal + the six texts
     // + the video fade out; the video stays pinned (sticky) during it.
     <section
       ref={sectionRef}
-      className="relative z-[60] -mt-[100vh] h-[1500vh]"
+      className="relative z-[60] -mt-[100vh] h-[1800vh]"
     >
       {/* Sticky screen: stays stuck to the viewport while the section scrolls by.
           Background: fundo_xiado_escuro (imported from src/assets/images),
@@ -95,6 +104,7 @@ function NegativeVideo() {
         <ScrollVideo
           src={video1}
           progress={videoProgress}
+          loops={2}
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           style={{ opacity: videoOpacity }}
         />
@@ -117,7 +127,7 @@ function NegativeVideo() {
             Big words: text-[min(11vw,12vh)] — 11% of the screen width, but never
             more than 12% of the screen height, so tall stacks fit short screens. */}
         <motion.div
-          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 py-[calc(min(72px,10vw)+3.5rem)] text-center text-white lg:mx-auto lg:max-w-6xl"
+          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 py-[calc(min(72px,10vw)+3.5rem)] mt-20 text-center text-white lg:mx-auto lg:max-w-6xl"
           style={{ opacity: textOpacity }}
         >
           <h5 className="text-3xl font-light md:text-4xl mb-5">
@@ -158,7 +168,7 @@ function NegativeVideo() {
         </motion.div>
 
         <motion.div
-          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 py-[calc(min(72px,10vw)+3.5rem)] text-center text-white lg:mx-auto lg:max-w-6xl"
+          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 py-[calc(min(72px,10vw)+3.5rem)] mt-20 text-center text-white lg:mx-auto lg:max-w-6xl"
           style={{ opacity: text3Opacity }}
         >
           <h5 className="text-3xl font-light md:text-4xl">
@@ -208,6 +218,24 @@ function NegativeVideo() {
           <h5 className="text-3xl font-light md:text-4xl mb-5">
             de tudo isso?
           </h5>
+        </motion.div>
+
+        <motion.div
+          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 py-[calc(min(72px,10vw)+3.5rem)] text-center text-white lg:mx-auto lg:max-w-6xl"
+          style={{ opacity: text6Opacity }}
+        >
+          <h5 className="text-3xl font-light md:text-4xl">
+            na <strong className="font-black">ORI:ORO</strong>, acreditamos que
+            a tecnologia
+            <br />
+            só ganha sentido quando pensada para o
+          </h5>
+          <h1 className="mt-8 font-display text-[min(11vw,14vh)] leading-none uppercase whitespace-nowrap">
+            INTERESSE
+          </h1>
+          <h1 className="mt-8 font-display text-[min(11vw,14vh)] leading-none uppercase whitespace-nowrap">
+            COLETIVO
+          </h1>
         </motion.div>
       </div>
     </section>

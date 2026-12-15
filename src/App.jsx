@@ -10,8 +10,12 @@ import CNPSAProjectCover from "./sections/CNPSAProjectCover";
 import Operation from "./sections/Operation";
 import Partners from "./sections/Partners"
 import Contact from "./sections/Contact"
+import { useSlideScroll } from "./useSlideScroll";
 
 function App() {
+  // CirclesVideo → Contact: one scroll glides to the next slide (see useSlideScroll.js).
+  useSlideScroll();
+
   return (
     <>
       <Navbar />

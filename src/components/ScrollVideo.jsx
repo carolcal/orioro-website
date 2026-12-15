@@ -10,7 +10,15 @@ import { motion, useSpring, useMotionValueEvent } from "motion/react";
 //   progress  → a motion value from 0 to 1 (e.g. made with useTransform)
 //   className → Tailwind classes for size/position
 //   style     → motion styles, e.g. { opacity: ... }
-export default function ScrollVideo({ src, progress, className, style }) {
+//   loops     → how many times the video plays during the scroll (default 1).
+//               loops={2}: progress 0→0.5 plays it once, 0.5→1 plays it again.
+export default function ScrollVideo({
+  src,
+  progress,
+  className,
+  style,
+  loops = 1,
+}) {
   const videoRef = useRef(null);
 
   // Smooths out the jumpy steps of a mouse wheel, so the video glides
@@ -32,7 +40,12 @@ export default function ScrollVideo({ src, progress, className, style }) {
   const goTo = (p) => {
     const video = videoRef.current;
     if (!video || !video.duration) return; // video not loaded yet
-    targetTime.current = p * video.duration;
+    // Turn the scroll progress into "where are we inside the current play":
+    // e.g. loops=2, p=0.75 → 1.5 plays done → 0.5 = middle of the 2nd play.
+    // At the very end (p=1) stay on the last frame instead of wrapping to 0.
+    const played = p * loops;
+    const inLoop = p >= 1 ? 1 : played - Math.floor(played);
+    targetTime.current = inLoop * video.duration;
     if (!video.seeking) {
       video.currentTime = targetTime.current;
     }
