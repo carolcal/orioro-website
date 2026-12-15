@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import fundoXiadoEscuro from "../assets/images/fundo_xiado_escuro.jpg";
-import noticiasNegativo from "../assets/images/noticias/noticias_negativo.png";
+import noticias from "../assets/images/noticias/noticias.png";
 // video1_scroll.mp4: copy of video1.mp4 made for scrolling (720p, no audio,
 // a complete picture every 6 frames so jumping around is smooth).
 import video1 from "../assets/videos/orioro_video1-low.mp4";
@@ -121,7 +121,7 @@ function NegativeVideo() {
             top-full: starts right below the screen; newsY moves it up as you scroll.
             Sits above the video and below the texts (texts come later in the markup). */}
         <motion.img
-          src={noticiasNegativo}
+          src={noticias}
           alt="Notícias"
           className="pointer-events-none absolute top-full left-[5%] w-[90%] max-w-none"
           style={{ y: newsY, opacity: newsOpacity }}

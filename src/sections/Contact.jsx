@@ -2,6 +2,8 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useIsLg } from "../useIsLg";
 import logoOriOroDots from "../assets/logos/orioro_logo_dots.svg";
+// Brand icons (Font Awesome set from react-icons): only these 3 end up in the build.
+import { FaInstagram, FaFacebookSquare, FaLinkedin} from "react-icons/fa";
 
 // The two scroll effects, same idea as ProjectsCover: come in → reach the
 // center (0) → stay → keep going the same way while leaving.
@@ -26,6 +28,13 @@ const PHONE_FROM_RIGHT = {
   input: PHONE_FROM_LEFT.input,
   output: PHONE_FROM_LEFT.output.map((v) => -v),
 };
+
+// Social profiles shown under the email. TODO: replace "#" with the real URLs.
+const SOCIAL_LINKS = [
+  { name: "Instagram", href: "https://www.instagram.com/orioro.design/", Icon: FaInstagram },
+  { name: "LinkedIn", href: "https://br.linkedin.com/company/orioro", Icon: FaLinkedin },
+  { name: "Facebook", href: "https://www.facebook.com/orioro.design/", Icon: FaFacebookSquare },
+];
 
 // An element that moves with the scroll.
 // - lg and up: everything in this section is on screen at the same time, so
@@ -130,6 +139,26 @@ function Contact() {
           >
             contato@orioro.design
           </a>
+          {/* Social icons, in a row under the email (they slide in with it).
+              The icons are drawn in currentColor: white like the section's
+              text, brand red on hover. aria-label: the links have no visible
+              text, so screen readers read the network's name.
+              lg: sized with min(vw, vh) like the email, so the row scales
+              with the slide. */}
+          <div className="mt-6 flex gap-6 lg:mt-[4vh] lg:gap-[1.5vw]">
+            {SOCIAL_LINKS.map(({ name, href, Icon }) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={name}
+                className="transition-colors hover:text-brand-red"
+              >
+                <Icon className="h-7 w-7 lg:h-[min(2vw,3.6vh)] lg:w-[min(2vw,3.6vh)]" />
+              </a>
+            ))}
+          </div>
         </Slide>
       </div>
     </section>
