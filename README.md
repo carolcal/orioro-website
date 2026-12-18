@@ -1,16 +1,33 @@
-# React + Vite
+# Orioro Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The Orioro website, built with React, Vite and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [Node.js](https://nodejs.org/) (a recent LTS version)
+- npm (comes with Node.js) or [Yarn](https://yarnpkg.com/)
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Task | npm | Yarn |
+|---|---|---|
+| Install dependencies | `npm install` | `yarn` |
+| Start the dev server (hot reload) | `npm run dev` | `yarn dev` |
+| Build for production | `npm run build` | `yarn build` |
+| Preview the production build | `npm run preview` | `yarn preview` |
+| Lint the code | `npm run lint` | `yarn lint` |
 
-## Expanding the ESLint configuration
+- **Dev server:** opens at http://localhost:5173.
+  - To view the site on your phone on the same Wi-Fi, run `npm run dev -- --host` or `yarn dev --host`, then open the "Network" URL it prints.
+- **Build:** writes the files to `dist/`.
+- **Preview:** serves the `dist/` build at http://localhost:4173. Run the build first.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+> **Note:** The repo has both `package-lock.json` (npm) and `yarn.lock` (Yarn). Use only one package manager in your copy, or the two lockfiles can install different dependency versions.
+
+## Tech stack
+
+- [React 19](https://react.dev/)
+- [Vite](https://vite.dev/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [Motion](https://motion.dev/) for animations
+- [React Icons](https://react-icons.github.io/react-icons/)
